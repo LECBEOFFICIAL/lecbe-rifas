@@ -206,7 +206,7 @@ const loadImageSafe = (src) => new Promise((resolve) => {
 });
 
 const preloadAvatarMap = async (urls) => {
-  const unique = [...new Set(urls.filter(Boolean))];
+  const unique = [...new Set(urls.filter((url) => url && !url.includes('ui-avatars.com/')))];
   const map = new Map();
   let hadCorsIssue = false;
   await Promise.all(
